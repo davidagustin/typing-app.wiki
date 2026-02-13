@@ -2,7 +2,9 @@
 
 ## Built-In Lessons
 
-TypeCode ships with 12 lessons, each using idiomatic code patterns from the respective language.
+TypeCode ships with 49 lessons across 46 languages, each using idiomatic code patterns from the respective language.
+
+### Core Programming Languages (42 lessons)
 
 | Language | Project | Pattern | File | Lines |
 |----------|---------|---------|------|-------|
@@ -18,6 +20,49 @@ TypeCode ships with 12 lessons, each using idiomatic code patterns from the resp
 | CSS | Dashboard Layout | Grid, custom properties, media queries | `dashboard.css` | 57 |
 | Kotlin | Task Manager | Data classes, enum, functional operations | `TaskManager.kt` | 46 |
 | PHP | Cache Manager | Strict types, constructor promotion, readonly | `CacheManager.php` | 68 |
+| C++ | Generic Data Structures | Templates, RAII, iterators | Various |
+| C# | LINQ Operations | Extension methods, lambdas, generics | Various |
+| Scala | Functional Programming | Case classes, pattern matching, collections | Various |
+| Haskell | Pure Functions | Type classes, monads, lazy evaluation | Various |
+| Lua | Scripting Patterns | Tables, metatables, coroutines | Various |
+| R | Statistical Computing | Data frames, vectorized operations | Various |
+| Perl | Text Processing | Regular expressions, hashes, references | Various |
+| Bash | Shell Scripting | Parameter expansion, pipes, conditionals | Various |
+| PowerShell | System Administration | Cmdlets, pipelines, objects | Various |
+| Dart | Flutter Development | Async/await, streams, widgets | Various |
+| Elixir | Concurrent Programming | Pattern matching, pipelines, OTP | Various |
+| Clojure | Immutable Data | Persistent data structures, macros | Various |
+| F# | Functional-First | Type providers, computation expressions | Various |
+| OCaml | Type Inference | Algebraic data types, modules | Various |
+| Julia | Scientific Computing | Multiple dispatch, metaprogramming | Various |
+| Zig | Systems Programming | Comptime, error handling, allocators | Various |
+| Nim | Metaprogramming | Macros, templates, compile-time evaluation | Various |
+| SQL | Database Queries | Joins, subqueries, window functions | Various |
+| HTML | Markup Semantics | Semantic tags, accessibility, forms | Various |
+| Erlang | Distributed Systems | Actor model, fault tolerance, OTP | Various |
+| Groovy | JVM Scripting | Dynamic typing, closures, DSLs | Various |
+| Objective-C | iOS Development | Message passing, protocols, categories | Various |
+| Assembly | Low-Level Programming | Registers, instructions, memory addressing | Various |
+| COBOL | Legacy Systems | Records, paragraphs, file handling | Various |
+| Fortran | Scientific Computing | Arrays, subroutines, mathematical operations | Various |
+| Prolog | Logic Programming | Facts, rules, unification | Various |
+| Scheme | Lisp Dialect | S-expressions, recursion, continuations | Various |
+| Ada | Safety-Critical Systems | Strong typing, tasking, contracts | Various |
+| Pascal | Structured Programming | Records, procedures, strong typing | Various |
+| MATLAB | Numerical Computing | Matrices, plotting, vectorization | Various |
+
+### Frontend Framework Lessons (7 lessons)
+
+| Framework | Project | Pattern | File | Lines |
+|-----------|---------|---------|------|-------|
+| React | Todo App | Hooks, state management, event handling | `TodoApp.tsx` | ~50 |
+| React | Custom Hooks | Hook composition, reusable logic | `useCustomHook.tsx` | ~50 |
+| Angular | Auth Service | Services, RxJS, dependency injection | `auth.service.ts` | ~50 |
+| Angular | Data Table | Components, directives, lifecycle hooks | `data-table.component.ts` | ~50 |
+| Vue | Shopping Cart | Composition API, reactive state | `ShoppingCart.vue` | ~50 |
+| Vue | Search Filter | Computed properties, watchers, directives | `SearchFilter.vue` | ~50 |
+
+All lessons feature syntax highlighting powered by a custom tokenizer that supports all 46 languages.
 
 ### Lesson Data Structure
 

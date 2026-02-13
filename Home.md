@@ -26,7 +26,9 @@ TypeCode is a precision typing practice application designed specifically for pr
 ### What Makes It Different
 
 - **Real code, not random words.** Every lesson is a functional code snippet from a real-world pattern (Express server, LRU cache, linked list, stream processing, etc.)
-- **12 programming languages.** JavaScript, TypeScript, Python, Rust, Go, Java, C, Ruby, Swift, CSS, Kotlin, PHP
+- **49 lessons across 46 languages.** JavaScript, TypeScript, Python, Rust, Go, Java, C, Ruby, Swift, CSS, Kotlin, PHP, C++, C#, Scala, Haskell, Lua, R, Perl, Bash, PowerShell, Dart, Elixir, Clojure, F#, OCaml, Julia, Zig, Nim, SQL, HTML, Erlang, Groovy, Objective-C, Assembly, COBOL, Fortran, Prolog, Scheme, Ada, Pascal, MATLAB, React, Angular, Vue
+- **Framework support.** Dedicated lessons for React (hooks, custom hooks), Angular (services, components), and Vue (Composition API, directives)
+- **Syntax highlighting.** Custom tokenizer supporting all 46 languages with accurate color-coding
 - **Smart auto-completion.** Indentation and comment lines are auto-skipped so you focus on typing actual logic
 - **Zero sign-up, zero backend.** Everything runs client-side with localStorage. No accounts, no tracking
 - **Edge-deployed.** Runs on Cloudflare Workers for sub-50ms response times globally

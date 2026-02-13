@@ -10,11 +10,20 @@ TypeCode includes a language-aware comment detection system that auto-skips both
 
 The `isCommentLine()` function in `app/hooks/useTypingEngine.ts` examines a line of code (after leading whitespace has been stripped) and returns `true` if the entire line is a comment.
 
+**Space-After-Marker Heuristic**: For certain comment markers (`#`, `--`, `%`, `(*`), the function requires a space or newline after the marker to distinguish comments from code constructs. This prevents false positives on:
+- CSS custom properties (`--primary-color: #000`)
+- CSS ID/attribute selectors (`#header`, `[href*="#"]`)
+- C pointer dereferences (`*ptr`)
+- Ruby operators (`#{}`, `**`, `*`)
+- MATLAB operators (`.*`, `*`)
+
 ### Inline Detection
 
 The `detectInlineComment()` function checks whether the remaining text on the current line (after the character just typed) is whitespace followed by a comment marker. If detected, the comment portion is auto-completed.
 
 The **whitespace requirement** is critical for avoiding false positives -- it prevents matching URLs (`http://`), modulo operators (`x%2`), and statement terminators (`;`).
+
+**Excluded from inline detection**: `%`, `;`, and bare `#` are NOT treated as inline comment starters to avoid conflicts with modulo operators, statement terminators, and CSS hex colors.
 
 ---
 
@@ -44,11 +53,13 @@ These are detected when the remaining text on a line starts with whitespace foll
 |---------|-----------|---------|
 | `//` | C-family, Go, Rust, Swift, Kotlin, etc. | `x = 5 // initialize` |
 | `/*` | C-family, CSS | `x = 5 /* note */` |
-| `#` | Python, Ruby, Shell, Perl, R | `x = 5 # initialize` |
 | `--` | SQL, Lua, Haskell, Ada | `x = 5 -- initialize` |
 | `<!--` | HTML, XML | `<div> <!-- note -->` |
-| `%` | MATLAB, LaTeX, Erlang | `x = 5 % initialize` |
-| `;` | Lisp, Clojure, Assembly, INI | `(defn foo [x] ; docstring` |
+
+**Note**: `#`, `%`, and `;` are excluded from inline comment detection to prevent false positives on:
+- `#` in CSS hex colors (`color: #fff`)
+- `%` as modulo operator (`x % 2`)
+- `;` as statement terminator (JavaScript, C, etc.)
 
 ---
 
