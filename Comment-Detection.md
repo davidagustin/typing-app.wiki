@@ -1,52 +1,54 @@
 # Comment Detection
 
-TypeCode includes a language-aware comment detection system that auto-skips comment lines during typing practice. This allows users to focus on typing actual code logic rather than comments.
+TypeCode includes a language-aware comment detection system that auto-skips both full-line comments and inline comments during typing practice. This allows users to focus on typing actual code logic rather than comments.
 
 ---
 
 ## How It Works
 
+### Full-Line Detection
+
 The `isCommentLine()` function in `app/hooks/useTypingEngine.ts` examines a line of code (after leading whitespace has been stripped) and returns `true` if the entire line is a comment.
 
-```typescript
-function isCommentLine(lineContent: string): boolean {
-  const trimmed = lineContent.trim();
-  if (!trimmed) return false;
+### Inline Detection
 
-  // C-style single-line: //
-  if (trimmed.startsWith("//")) return true;
+The `detectInlineComment()` function checks whether the remaining text on the current line (after the character just typed) is whitespace followed by a comment marker. If detected, the comment portion is auto-completed.
 
-  // Block comment markers: /* and */
-  if (trimmed.startsWith("/*") || trimmed.startsWith("*/")) return true;
-  // Block comment continuation: * (space) or lone *
-  if (/^\*(\s|$)/.test(trimmed)) return true;
-
-  // Hash comments — but NOT preprocessor directives or Rust attributes
-  if (trimmed.startsWith("#")) {
-    if (trimmed.startsWith("#!") || trimmed.startsWith("#[")) return false;
-    if (/^#\s*(include|define|ifdef|ifndef|endif|else|elif|pragma|undef|error|warning)\b/.test(trimmed))
-      return false;
-    return true;
-  }
-
-  // SQL / Lua / Haskell double-dash (but not HTML -->)
-  if (trimmed.startsWith("--") && !trimmed.startsWith("-->")) return true;
-
-  return false;
-}
-```
+The **whitespace requirement** is critical for avoiding false positives -- it prevents matching URLs (`http://`), modulo operators (`x%2`), and statement terminators (`;`).
 
 ---
 
 ## Supported Comment Styles
 
+### Full-Line Comments (`isCommentLine`)
+
 | Pattern | Languages | Example |
 |---------|-----------|---------|
-| `//` | JavaScript, TypeScript, C, C++, Java, Go, Rust, Swift, Kotlin, PHP | `// This is a comment` |
+| `//` | JavaScript, TypeScript, C, C++, Java, Go, Rust, Swift, Kotlin, PHP, C#, Scala, Dart, Zig | `// This is a comment` |
 | `/* ... */` | JavaScript, TypeScript, C, C++, Java, CSS, PHP | `/* Block comment */` |
 | `* ...` | Block comment continuation | `* middle of block` |
-| `#` | Python, Ruby, Shell, PHP | `# This is a comment` |
-| `--` | SQL, Lua, Haskell | `-- This is a comment` |
+| `#` | Python, Ruby, Shell, PHP, Perl, R, Nim, PowerShell, YAML | `# This is a comment` |
+| `--` | SQL, Lua, Haskell, Ada | `-- This is a comment` |
+| `<!--` / `-->` | HTML, XML | `<!-- This is a comment -->` |
+| `%` | MATLAB, LaTeX, Erlang, Prolog | `% This is a comment` |
+| `(*` / `*)` | OCaml, Pascal, F# | `(* Block comment *)` |
+| `{-` / `-}` | Haskell | `{- Block comment -}` |
+| `;;` | Lisp, Clojure, Assembly | `;; This is a comment` |
+| `REM` | Batch/CMD | `REM This is a comment` |
+
+### Inline Comments (`detectInlineComment`)
+
+These are detected when the remaining text on a line starts with whitespace followed by:
+
+| Pattern | Languages | Example |
+|---------|-----------|---------|
+| `//` | C-family, Go, Rust, Swift, Kotlin, etc. | `x = 5 // initialize` |
+| `/*` | C-family, CSS | `x = 5 /* note */` |
+| `#` | Python, Ruby, Shell, Perl, R | `x = 5 # initialize` |
+| `--` | SQL, Lua, Haskell, Ada | `x = 5 -- initialize` |
+| `<!--` | HTML, XML | `<div> <!-- note -->` |
+| `%` | MATLAB, LaTeX, Erlang | `x = 5 % initialize` |
+| `;` | Lisp, Clojure, Assembly, INI | `(defn foo [x] ; docstring` |
 
 ---
 
@@ -64,13 +66,10 @@ The following patterns start with comment-like characters but are NOT treated as
 | `#undef` / `#error` / `#warning` | Preprocessor commands | `#undef FOO` |
 | `#!` | Shebang line | `#!/usr/bin/env python3` |
 | `#[` | Rust attribute | `#[derive(Debug)]` |
-| `-->` | HTML comment closing | `-->` |
 
 ---
 
 ## Skip Behavior
-
-The `skipCommentsAndWhitespace()` function runs in two contexts:
 
 ### 1. Initialization
 When the code is first loaded, the function runs from index 0. Any comment lines at the very start of the code (e.g., license headers, file documentation) are auto-completed before the user starts typing.
@@ -85,7 +84,10 @@ When the user presses Enter to advance past a newline character, the function ru
 
 The cursor lands on the first character of the next non-comment, non-blank line.
 
-### Example
+### 3. After Each Correct Character (Inline)
+When the user types a correct character, the engine checks if the remaining text on the current line is an inline comment. If detected, all characters from the whitespace through the end of the comment are auto-completed, and the cursor advances to the newline character.
+
+### Example: Full-Line Comments
 
 Given this code:
 ```javascript
@@ -105,10 +107,21 @@ After the user types `});` and presses Enter:
 - `// Validates input before saving` is auto-completed
 - The cursor lands on `app.post(...)` -- the next real code to type
 
+### Example: Inline Comments
+
+Given this code:
+```javascript
+triplets.add(triplet.toString()) // Convert to string
+```
+
+After the user types `)` (closing the `toString()` call):
+- ` // Convert to string` is auto-completed
+- The cursor advances to the newline (or end of file)
+
 ---
 
 ## Limitations
 
-- Only detects **full-line** comments. Inline comments (e.g., `x = 5 // init`) are not detected; the user types the entire line.
 - Multi-line string literals that look like comments (e.g., Python `"""..."""`) may be incorrectly detected if they appear on their own line starting with `#`.
 - The detection is syntax-based, not semantics-based. It does not parse the language's AST.
+- Inline comment detection requires at least one whitespace character before the comment marker. Comments immediately adjacent to code (e.g., `x=5//rare`) are not detected.
